@@ -52,7 +52,7 @@ def generate_post(past_topics: list[str]) -> dict:
         max_tokens=1200,
         messages=[{"role": "user", "content": PROMPT.format(past_topics=topics_text)}],
     )
-    raw = msg.content[0].text.strip()
+    raw = "".join(b.text for b in msg.content if b.type == "text").strip()
     raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw)  # strip fences if the model adds them
     data = json.loads(raw)
     if not data.get("topic") or not data.get("post"):
