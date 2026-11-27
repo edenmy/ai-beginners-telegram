@@ -68,7 +68,7 @@ h1{{font-size:4.6rem;font-weight:800;line-height:1.15;margin-top:3.2rem}}
   <h1>{title}</h1>
   <div class="sub">{subtitle}</div>
   <div class="points">{points}</div>
-  <div class="tip"><b>הטיפ להיום</b><p>{tip}</p></div>
+  <div class="tip"><b>{tip_label}</b><p>{tip}</p></div>
   <div class="foot"><span>{channel}</span><span>כל יום פוסט חדש</span></div>
 </div></body></html>"""
 
@@ -97,6 +97,7 @@ def build_html(data: dict, base: int = 16) -> str:
         label=e(data.get("label", "AI למתחילים")),
         title=e(data["title"]), subtitle=e(data["subtitle"]),
         points=points, tip=e(data["tip"]), channel=CHANNEL,
+        tip_label=e(data.get("tip_label", "הטיפ להיום")),
     )
 
 

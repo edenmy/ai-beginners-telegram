@@ -1,7 +1,8 @@
-"""Daily AI-for-beginners post to a Telegram channel, as an image card.
+"""Daily AI post to a Telegram channel, as an image card.
 
-Claude writes structured content, card.py renders it to a PNG, and the bot
-sends it with a short caption. Topics are kept in history.json to avoid repeats.
+Default mode "news": pick one fresh AI headline from free RSS feeds and explain
+it for beginners. Falls back to a "learn" card when no fresh news is found.
+Uses Claude Haiku to keep the cost to a fraction of a cent per post.
 """
 import datetime as dt
 import json
@@ -15,26 +16,57 @@ import anthropic
 import requests
 
 from card import render_card
+from news import fetch_headlines
 
 HISTORY_FILE = Path(__file__).parent / "history.json"
-MODEL = os.environ.get("CLAUDE_MODEL", "claude-sonnet-5-5")
-RECENT_TOPICS = 120
+MODEL = os.environ.get("CLAUDE_MODEL", "claude-haiku-5-5")
+MODE = os.environ.get("POST_MODE", "news")  # news | learn
+RECENT = 120
 CAPTION_LIMIT = 1024
 DRY_RUN = os.environ.get("DRY_RUN") == "1"
 
-PROMPT = """You write a daily image post for a Hebrew Telegram channel about AI for absolute beginners.
-The reader has zero technical background. Use simple, friendly Hebrew. No emojis inside the card fields.
+STYLE = """Write in simple, friendly Hebrew for readers with zero technical background.
+No emojis inside the card fields. Keep product and company names in English (ChatGPT, Google)."""
 
-Pick ONE topic that is not in this list of previous topics:
-{past_topics}
-
-Return ONLY valid JSON, no code fences, with these fields:
+FIELDS = """Return ONLY valid JSON, no code fences, with these fields:
 - "topic": short topic name in English (for de-duplication)
-- "title": Hebrew headline, max 7 words, may end with a question mark
-- "subtitle": one Hebrew sentence that explains the idea simply, max 18 words
-- "points": exactly 3 Hebrew points, each one short line, max 9 words each
-- "tip": one practical thing the reader can try today, max 25 words
+- "title": Hebrew headline, max 7 words
+- "subtitle": one Hebrew sentence, max 18 words
+- "points": exactly 3 Hebrew points, each max 9 words
+- "tip": one Hebrew sentence, max 25 words
 - "caption": 1-2 short Hebrew sentences to post under the image, up to 1 emoji, no hashtags, no links"""
+
+NEWS_PROMPT = """You run a Hebrew Telegram channel that explains AI news to absolute beginners.
+{style}
+
+Below are recent AI headlines (index, source, title, summary). Pick the ONE item that is most
+interesting and relevant to ordinary people (consumer tools, everyday impact, big well-known
+companies). Skip funding rounds, niche research and enterprise-only news.
+Use only facts stated in the item. Do not invent numbers, dates or quotes.
+
+Card meaning:
+- "title": what happened, as a catchy headline
+- "subtitle": explain the news in one simple sentence
+- "points": 3 short points explaining it or why it matters
+- "tip": what it means for the reader, or something they can try
+
+Also add "pick": the index number of the chosen item.
+{fields}
+
+Headlines:
+{items}"""
+
+LEARN_PROMPT = """You write a daily image post for a Hebrew Telegram channel about AI for absolute beginners.
+{style}
+
+Pick ONE beginner topic that is not in this list of previous topics:
+{past}
+
+Card meaning:
+- "subtitle": explains the idea simply
+- "points": 3 short points
+- "tip": one practical thing the reader can try today
+{fields}"""
 
 
 def load_history() -> list[dict]:
@@ -44,25 +76,44 @@ def load_history() -> list[dict]:
 
 
 def save_history(history: list[dict]) -> None:
-    HISTORY_FILE.write_text(
-        json.dumps(history, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
+    HISTORY_FILE.write_text(json.dumps(history, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def generate_post(past_topics: list[str]) -> dict:
+def ask_claude(prompt: str) -> dict:
     client = anthropic.Anthropic()
-    topics_text = "\n".join(f"- {t}" for t in past_topics) or "- (none yet)"
     msg = client.messages.create(
-        model=MODEL,
-        max_tokens=4000,
-        messages=[{"role": "user", "content": PROMPT.format(past_topics=topics_text)}],
+        model=MODEL, max_tokens=4000, messages=[{"role": "user", "content": prompt}]
     )
+    print(f"Tokens: in={msg.usage.input_tokens} out={msg.usage.output_tokens}")
     raw = "".join(b.text for b in msg.content if b.type == "text").strip()
     raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw)
     data = json.loads(raw)
     required = ("topic", "title", "subtitle", "points", "tip", "caption")
     if any(not data.get(k) for k in required) or len(data["points"]) < 3:
         raise ValueError(f"Bad model output: {raw[:300]}")
+    return data
+
+
+def make_news(history: list[dict]) -> dict | None:
+    seen = {h["url"] for h in history if h.get("url")}
+    items = fetch_headlines(seen)
+    print(f"Fresh headlines: {len(items)}")
+    if not items:
+        return None
+    listing = "\n".join(
+        f"[{i}] ({it['source']}) {it['title']} — {it['summary']}" for i, it in enumerate(items)
+    )
+    data = ask_claude(NEWS_PROMPT.format(style=STYLE, fields=FIELDS, items=listing))
+    item = items[int(data.get("pick", 0))]
+    data.update(label="חדשות AI", tip_label="מה זה אומר בשבילכם", url=item["url"], source=item["source"])
+    data["caption"] = f"{data['caption']}\n\nהמקור: {item['url']}"
+    return data
+
+
+def make_learn(history: list[dict]) -> dict:
+    past = "\n".join(f"- {h['topic']}" for h in history[-RECENT:]) or "- (none yet)"
+    data = ask_claude(LEARN_PROMPT.format(style=STYLE, fields=FIELDS, past=past))
+    data.update(label="AI למתחילים", tip_label="הטיפ להיום")
     return data
 
 
@@ -82,21 +133,25 @@ def send_photo(image_path: str, caption: str) -> None:
 
 def main() -> None:
     history = load_history()
-    past = [h["topic"] for h in history[-RECENT_TOPICS:]]
-    data = generate_post(past)
+    data = make_news(history) if MODE == "news" else None
+    if data is None:
+        print("Using learn mode")
+        data = make_learn(history)
 
     out_dir = Path(os.environ.get("CARD_DIR", tempfile.gettempdir()))
     out_dir.mkdir(parents=True, exist_ok=True)
     image = render_card(data, str(out_dir / "card.png"))
 
     if DRY_RUN:
-        print(f"[DRY RUN] topic: {data['topic']}\n")
         print(json.dumps(data, ensure_ascii=False, indent=2))
-        print(f"\nImage: {image}")
+        print(f"Image: {image}")
         return
 
     send_photo(image, data["caption"])
-    history.append({"date": dt.date.today().isoformat(), "topic": data["topic"]})
+    entry = {"date": dt.date.today().isoformat(), "topic": data["topic"]}
+    if data.get("url"):
+        entry["url"] = data["url"]
+    history.append(entry)
     save_history(history)
     print(f"Posted: {data['topic']}")
 
