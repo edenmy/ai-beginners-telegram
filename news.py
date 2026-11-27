@@ -8,10 +8,11 @@ import feedparser
 import requests
 
 FEEDS = [
-    "https://techcrunch.com/category/artificial-intelligence/feed/",
+    "https://www.technologyreview.com/topic/artificial-intelligence/feed",
+    "https://arstechnica.com/ai/feed/",
     "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
-    "https://openai.com/news/rss.xml",
-    "https://blog.google/technology/ai/rss/",
+    "https://techcrunch.com/category/artificial-intelligence/feed/",
+    "https://www.sciencedaily.com/rss/computers_math/artificial_intelligence.xml",
     "https://www.geektime.co.il/feed/",
 ]
 MAX_AGE_HOURS = 48

@@ -39,9 +39,11 @@ FIELDS = """Return ONLY valid JSON, no code fences, with these fields:
 NEWS_PROMPT = """You run a Hebrew Telegram channel that explains AI news to absolute beginners.
 {style}
 
-Below are recent AI headlines (index, source, title, summary). Pick the ONE item that is most
-interesting and relevant to ordinary people (consumer tools, everyday impact, big well-known
-companies). Skip funding rounds, niche research and enterprise-only news.
+Below are recent AI headlines from independent news sites (index, source, title, summary).
+Pick the ONE item that is real AI news and matters to ordinary people: how AI is changing daily life,
+work, health, education or society, scientific breakthroughs, safety, laws and regulation.
+Avoid company marketing: product launches, feature updates, pricing, funding rounds, stock news
+and press-release style announcements. Skip non-AI items.
 Use only facts stated in the item. Do not invent numbers, dates or quotes.
 
 Card meaning:
