@@ -1,5 +1,9 @@
-"""Render a post as a 1080x1350 PNG card (Hebrew, RTL) with Playwright."""
+"""Render a post as a PNG card (Hebrew, RTL) with Playwright.
+
+Feed card 1080x1350, WhatsApp status 1080x1920. A different color theme each day.
+"""
 import base64
+import datetime as dt
 import html
 import re
 from pathlib import Path
@@ -8,6 +12,24 @@ from playwright.sync_api import sync_playwright
 
 FONTS = Path(__file__).parent / "assets" / "fonts"
 WIDTH, HEIGHT = 1080, 1350
+STATUS_HEIGHT = 1920
+
+# name: (background, accent1 RGB, accent2 RGB, light text for accent1)
+THEMES = [
+    ("violet", "#0B1020", "124,92,255", "34,211,238", "#C9BEFF"),
+    ("ocean", "#06142B", "59,130,246", "6,182,212", "#BFDBFE"),
+    ("sunset", "#1A0B12", "244,63,94", "245,158,11", "#FECDD3"),
+    ("forest", "#08180F", "34,197,94", "234,179,8", "#BBF7D0"),
+    ("magenta", "#160A1F", "217,70,239", "99,102,241", "#F5D0FE"),
+    ("teal", "#061A1A", "20,184,166", "163,230,53", "#99F6E4"),
+    ("amber", "#17120A", "245,158,11", "239,68,68", "#FDE68A"),
+]
+
+
+def theme_for(day: dt.date | None = None) -> tuple:
+    """Rotate themes by date so consecutive days never share a background."""
+    day = day or dt.date.today()
+    return THEMES[day.toordinal() % len(THEMES)]
 CHANNEL = "t.me/ai_ivrit"
 
 
@@ -32,35 +54,40 @@ TEMPLATE = """<!doctype html>
 {fonts}
 *{{box-sizing:border-box;margin:0;padding:0}}
 html{{font-size:{base}px}}
+html{{--bg:{bg};--a1:{a1};--a2:{a2};--a1t:{a1t}}}
 body{{width:{w}px;height:{h}px;font-family:Heebo,sans-serif;color:#F4F6FB;
-  background:#0B1020;overflow:hidden;position:relative}}
+  background:var(--bg);overflow:hidden;position:relative}}
 .bg{{position:absolute;inset:0;overflow:hidden}}
 .glow1{{position:absolute;width:900px;height:900px;border-radius:50%;
-  background:radial-gradient(circle,rgba(124,92,255,.35),transparent 65%);top:-380px;left:-300px}}
+  background:radial-gradient(circle,rgba(var(--a1),.38),transparent 65%);top:-380px;left:-300px}}
 .glow2{{position:absolute;width:800px;height:800px;border-radius:50%;
-  background:radial-gradient(circle,rgba(34,211,238,.22),transparent 65%);bottom:-380px;right:-280px}}
+  background:radial-gradient(circle,rgba(var(--a2),.24),transparent 65%);bottom:-380px;right:-280px}}
 .wrap{{position:relative;height:100%;padding:80px 84px 70px;display:flex;flex-direction:column}}
 .top{{display:flex;justify-content:space-between;align-items:center}}
 .pill{{font-size:1.6rem;font-weight:700;padding:.5rem 1.4rem;border-radius:999px;
-  background:rgba(124,92,255,.18);border:2px solid rgba(124,92,255,.55);color:#C9BEFF}}
+  background:rgba(var(--a1),.18);border:2px solid rgba(var(--a1),.55);color:var(--a1t)}}
 .logo{{font-size:2.4rem;font-weight:800;letter-spacing:.02em;direction:ltr;
-  background:linear-gradient(90deg,#22D3EE,#7C5CFF);-webkit-background-clip:text;color:transparent}}
+  background:linear-gradient(90deg,rgb(var(--a2)),rgb(var(--a1)));-webkit-background-clip:text;color:transparent}}
 h1{{font-size:4.6rem;font-weight:800;line-height:1.15;margin-top:3.2rem}}
 .sub{{font-size:2.25rem;font-weight:400;line-height:1.45;color:#B7C0D8;margin-top:1.4rem}}
 .points{{margin-top:3rem;display:flex;flex-direction:column;gap:1.3rem}}
 .pt{{display:flex;gap:1.4rem;align-items:flex-start;background:rgba(255,255,255,.05);
   border:1.5px solid rgba(255,255,255,.09);border-radius:26px;padding:1.5rem 1.7rem}}
 .num{{flex:none;width:3.2rem;height:3.2rem;border-radius:50%;display:grid;place-items:center;
-  font-size:1.7rem;font-weight:800;color:#0B1020;background:linear-gradient(135deg,#22D3EE,#7C5CFF)}}
+  font-size:1.7rem;font-weight:800;color:var(--bg);background:linear-gradient(135deg,rgb(var(--a2)),rgb(var(--a1)))}}
 .pt p{{font-size:2.1rem;line-height:1.4;font-weight:400;padding-top:.15rem}}
 .tip{{margin-top:auto;border-radius:28px;padding:1.8rem 2rem;
-  background:linear-gradient(135deg,rgba(34,211,238,.16),rgba(124,92,255,.16));
-  border:2px solid rgba(34,211,238,.45)}}
-.tip b{{display:block;font-size:1.7rem;font-weight:800;color:#67E8F9;margin-bottom:.5rem}}
+  background:linear-gradient(135deg,rgba(var(--a2),.16),rgba(var(--a1),.16));
+  border:2px solid rgba(var(--a2),.45)}}
+.tip b{{display:block;font-size:1.7rem;font-weight:800;color:rgb(var(--a2));filter:brightness(1.25);margin-bottom:.5rem}}
 .tip p{{font-size:2.1rem;line-height:1.4}}
 .foot{{margin-top:2rem;display:flex;justify-content:space-between;align-items:center;
   font-size:1.6rem;color:#8A94B0}}
 .foot span:first-child{{direction:ltr}}
+.cta{{margin-top:2.4rem;border-radius:32px;padding:2.4rem 2rem;text-align:center;
+  background:linear-gradient(135deg,rgb(var(--a1)),rgb(var(--a2)));color:#fff}}
+.cta b{{display:block;font-size:2.6rem;font-weight:800}}
+.cta span{{display:block;margin-top:.6rem;font-size:3.4rem;font-weight:800;direction:ltr;letter-spacing:.01em}}
 </style></head><body>
 <div class="bg"><div class="glow1"></div><div class="glow2"></div></div>
 <div class="wrap">
@@ -69,11 +96,13 @@ h1{{font-size:4.6rem;font-weight:800;line-height:1.15;margin-top:3.2rem}}
   <div class="sub">{subtitle}</div>
   <div class="points">{points}</div>
   <div class="tip"><b>{tip_label}</b><p>{tip}</p></div>
+  {cta}
   <div class="foot"><span>{channel}</span><span>כל יום פוסט חדש</span></div>
 </div></body></html>"""
 
 
-LATIN_RUN = re.compile(r"[A-Za-z][A-Za-z0-9.+#_]*[A-Za-z0-9+#]|[A-Za-z]")
+# One isolate per run of English words ("Common Sense Media" stays in order)
+LATIN_RUN = re.compile(r"[A-Za-z][A-Za-z0-9.+#_'&-]*(?:\s+[A-Za-z0-9][A-Za-z0-9.+#_'&-]*)*")
 
 
 def e(text: str) -> str:
@@ -87,13 +116,16 @@ def e(text: str) -> str:
     return "".join(out)
 
 
-def build_html(data: dict, base: int = 16) -> str:
+def build_html(data: dict, base: int = 16, status: bool = False, day: dt.date | None = None) -> str:
+    _, bg, a1, a2, a1t = theme_for(day)
+    cta = ('<div class="cta"><b>הצטרפו לערוץ החינמי בטלגרם</b><span>' + CHANNEL + '</span></div>') if status else ""
     points = "".join(
         f'<div class="pt"><div class="num">{i}</div><p>{e(p)}</p></div>'
         for i, p in enumerate(data["points"][:3], 1)
     )
     return TEMPLATE.format(
-        fonts=_font_faces(), base=base, w=WIDTH, h=HEIGHT,
+        fonts=_font_faces(), base=base, w=WIDTH, h=STATUS_HEIGHT if status else HEIGHT,
+        bg=bg, a1=a1, a2=a2, a1t=a1t, cta=cta,
         label=e(data.get("label", "AI למתחילים")),
         title=e(data["title"]), subtitle=e(data["subtitle"]),
         points=points, tip=e(data["tip"]), channel=CHANNEL,
@@ -101,13 +133,15 @@ def build_html(data: dict, base: int = 16) -> str:
     )
 
 
-def render_card(data: dict, out_path: str) -> str:
+def render_card(data: dict, out_path: str, status: bool = False, day: dt.date | None = None) -> str:
     """Render to PNG, shrinking the base font until the content fits."""
+    height = STATUS_HEIGHT if status else HEIGHT
     with sync_playwright() as p:
         browser = p.chromium.launch()
-        page = browser.new_page(viewport={"width": WIDTH, "height": HEIGHT}, device_scale_factor=1)
-        for base in (16, 15, 14, 13, 12):
-            page.set_content(build_html(data, base), wait_until="load")
+        page = browser.new_page(viewport={"width": WIDTH, "height": height}, device_scale_factor=1)
+        sizes = (19, 18, 17, 16, 15, 14) if status else (16, 15, 14, 13, 12)
+        for base in sizes:
+            page.set_content(build_html(data, base, status, day), wait_until="load")
             page.evaluate("document.fonts.ready")
             fits = page.evaluate(
                 "() => { const w=document.querySelector('.wrap');"
@@ -117,7 +151,7 @@ def render_card(data: dict, out_path: str) -> str:
             )
             if fits:
                 break
-        page.screenshot(path=out_path, full_page=False, clip={"x": 0, "y": 0, "width": WIDTH, "height": HEIGHT})
+        page.screenshot(path=out_path, full_page=False, clip={"x": 0, "y": 0, "width": WIDTH, "height": height})
         browser.close()
     return out_path
 

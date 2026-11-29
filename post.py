@@ -11,12 +11,14 @@ import re
 import sys
 import tempfile
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import anthropic
 import requests
 
 from card import render_card
 from news import fetch_headlines
+from slot import should_post
 
 HISTORY_FILE = Path(__file__).parent / "history.json"
 MODEL = os.environ.get("CLAUDE_MODEL", "claude-haiku-5-5")
@@ -24,6 +26,7 @@ MODE = os.environ.get("POST_MODE", "news")  # news | learn
 RECENT = 120
 CAPTION_LIMIT = 1024
 DRY_RUN = os.environ.get("DRY_RUN") == "1"
+TZ = ZoneInfo("Asia/Jerusalem")
 
 STYLE = """Write in simple, friendly Hebrew for readers with zero technical background.
 No emojis inside the card fields. Keep product and company names in English (ChatGPT, Google)."""
@@ -40,16 +43,18 @@ NEWS_PROMPT = """You run a Hebrew Telegram channel that explains AI news to abso
 {style}
 
 Below are recent AI headlines from independent news sites (index, source, title, summary).
-Pick the ONE item that is real AI news and matters to ordinary people: how AI is changing daily life,
-work, health, education or society, scientific breakthroughs, safety, laws and regulation.
-Avoid company marketing: product launches, feature updates, pricing, funding rounds, stock news
+Pick the ONE item that is the most important TECHNICAL AI news: new models and what they can do,
+research breakthroughs, open-source releases, how a technology works, new techniques, chips and
+hardware, benchmarks, security flaws in AI systems.
+Avoid marketing and business news: pricing, funding rounds, stock news, lawsuits, politics,
 and press-release style announcements. Skip non-AI items.
+Explain the technical idea simply so a beginner understands it, but keep it accurate.
 Use only facts stated in the item. Do not invent numbers, dates or quotes.
 
 Card meaning:
 - "title": what happened, as a catchy headline
 - "subtitle": explain the news in one simple sentence
-- "points": 3 short points explaining it or why it matters
+- "points": 3 short points explaining how it works or what is new technically
 - "tip": what it means for the reader, or something they can try
 
 Also add "pick": the index number of the chosen item.
@@ -135,6 +140,13 @@ def send_photo(image_path: str, caption: str) -> None:
 
 def main() -> None:
     history = load_history()
+    now = dt.datetime.now(TZ)
+    today = now.date().isoformat()
+    if os.environ.get("RANDOM_SLOT") == "1":
+        ok, why = should_post(now)
+        print(why)
+        if not ok:
+            return
     data = make_news(history) if MODE == "news" else None
     if data is None:
         print("Using learn mode")
@@ -142,7 +154,8 @@ def main() -> None:
 
     out_dir = Path(os.environ.get("CARD_DIR", tempfile.gettempdir()))
     out_dir.mkdir(parents=True, exist_ok=True)
-    image = render_card(data, str(out_dir / "card.png"))
+    image = render_card(data, str(out_dir / "card.png"), day=now.date())
+    render_card(data, str(out_dir / "status.png"), status=True, day=now.date())
 
     if DRY_RUN:
         print(json.dumps(data, ensure_ascii=False, indent=2))
@@ -150,7 +163,7 @@ def main() -> None:
         return
 
     send_photo(image, data["caption"])
-    entry = {"date": dt.date.today().isoformat(), "topic": data["topic"]}
+    entry = {"date": today, "topic": data["topic"]}
     if data.get("url"):
         entry["url"] = data["url"]
     history.append(entry)

@@ -2,9 +2,9 @@ name: Daily AI post
 
 on:
   schedule:
-    # 07:00 UTC = 09:00 Israel winter (IST). Change to "0 6" in summer (IDT).
-    # Sun-Fri only (no Saturday post).
-    - cron: "0 7 * * 0-5"
+    # Hourly check Sun-Fri (UTC hours 05-18 cover 08:00-20:00 Israel in winter and summer).
+    # slot.py picks a random hour each day (Friday ends early) and posts once per day.
+    - cron: "23 5-18 * * 0-5"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -20,7 +20,19 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      should_post: ${{ steps.slot.outputs.should_post }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: slot
+        run: python3 slot.py
+
   post:
+    needs: check
+    if: github.event_name != 'schedule' || needs.check.outputs.should_post == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -43,13 +55,14 @@ jobs:
           TELEGRAM_CHANNEL: ${{ secrets.TELEGRAM_CHANNEL }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
           CARD_DIR: card-out
+          RANDOM_SLOT: ${{ github.event_name == 'schedule' && '1' || '0' }}
 
-      - name: Upload card image
+      - name: Upload card images
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: card
-          path: card-out/card.png
+          path: card-out/*.png
           if-no-files-found: ignore
 
       - name: Commit topic history
