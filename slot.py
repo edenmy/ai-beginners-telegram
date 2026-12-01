@@ -14,6 +14,7 @@ TZ = ZoneInfo("Asia/Jerusalem")
 WINDOW = (8, 20)          # Sun-Thu, inclusive hours
 FRIDAY_WINDOW = (8, 12)   # Friday, before Shabbat
 HISTORY = Path(__file__).parent / "history.json"
+STATE = Path(__file__).parent / "state.json"
 
 
 def todays_slot(day: dt.date) -> int:
@@ -26,6 +27,13 @@ def should_post(now: dt.datetime | None = None) -> tuple[bool, str]:
     now = now or dt.datetime.now(TZ)
     if now.weekday() == 5:
         return False, "Saturday, no posts"
+    if now.weekday() == 4 and now.hour >= 14:
+        return False, "Friday afternoon, Shabbat soon"
+    state = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
+    if state.get("date") == now.date().isoformat():
+        if state.get("status") in ("pending", "awaiting_feedback"):
+            return True, "Draft waiting for review"
+        return False, f"Today is already {state.get('status')}"
     history = json.loads(HISTORY.read_text(encoding="utf-8")) if HISTORY.exists() else []
     if any(h.get("date") == now.date().isoformat() for h in history):
         return False, "Already posted today"

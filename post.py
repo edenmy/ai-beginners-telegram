@@ -101,8 +101,36 @@ def ask_claude(prompt: str) -> dict:
     return data
 
 
-def make_news(history: list[dict]) -> dict | None:
-    seen = {h["url"] for h in history if h.get("url")}
+IMPROVE_PROMPT = """You edit a Hebrew image post for a Telegram channel that explains AI news to beginners.
+{style}
+
+Here is the current post as JSON:
+{current}
+
+The channel owner asked for these changes (in Hebrew):
+{feedback}
+
+Apply the changes. Keep the same facts unless the owner asks otherwise; do not invent facts.
+{fields}"""
+
+
+def improve(data: dict, feedback: str) -> dict:
+    keep = {k: data[k] for k in ("topic", "title", "subtitle", "points", "tip", "caption") if k in data}
+    if data.get("url"):
+        keep["caption"] = keep["caption"].split("\n\nהמקור:")[0]
+    new = ask_claude(IMPROVE_PROMPT.format(
+        style=STYLE, fields=FIELDS, feedback=feedback,
+        current=json.dumps(keep, ensure_ascii=False, indent=2)))
+    for k in ("label", "tip_label", "url", "source"):
+        if k in data:
+            new[k] = data[k]
+    if data.get("url"):
+        new["caption"] = f"{new['caption']}\n\nהמקור: {data['url']}"
+    return new
+
+
+def make_news(history: list[dict], exclude: set[str] | None = None) -> dict | None:
+    seen = {h["url"] for h in history if h.get("url")} | (exclude or set())
     items = fetch_headlines(seen)
     print(f"Fresh headlines: {len(items)}")
     if not items:

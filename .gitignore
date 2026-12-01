@@ -2,3 +2,6 @@ __pycache__/
 .env
 card-out/
 sample_card.png
+news_sample.png
+channel_avatar.png
+.DS_Store
