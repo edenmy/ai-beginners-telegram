@@ -19,12 +19,12 @@ import requests
 
 from card import render_card
 from post import TZ, improve, load_history, make_learn, make_news, save_history
-from slot import should_post
+from slot import day_end, should_post
 
 ROOT = Path(__file__).parent
 STATE_FILE = ROOT / "state.json"
 STATUS_DIR = ROOT / "status"
-LISTEN_MINUTES = int(os.environ.get("LISTEN_MINUTES", "50"))
+LISTEN_MINUTES = int(os.environ.get("LISTEN_MINUTES", "330"))
 TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
 CHANNEL = os.environ["TELEGRAM_CHANNEL"]
 OWNER = int(os.environ["OWNER_CHAT_ID"])
@@ -41,12 +41,23 @@ KEYBOARD = {"inline_keyboard": [
 
 # ---------- Telegram ----------
 def tg(method: str, **params) -> dict:
+    """Call the Bot API, retrying network errors (Telegram resets idle connections)."""
     files = params.pop("files", None)
-    if files:
-        resp = requests.post(f"{API}/{method}", data=params, files=files, timeout=90)
+    for attempt in range(5):
+        try:
+            if files:
+                for _, f in files.values():
+                    f.seek(0)
+                resp = requests.post(f"{API}/{method}", data=params, files=files, timeout=90)
+            else:
+                resp = requests.post(f"{API}/{method}", json=params, timeout=90)
+            body = resp.json()
+            break
+        except (requests.RequestException, ValueError) as exc:
+            print(f"Telegram {method} network error ({exc}), retry {attempt + 1}")
+            time.sleep(3 * (attempt + 1))
     else:
-        resp = requests.post(f"{API}/{method}", json=params, timeout=90)
-    body = resp.json()
+        raise RuntimeError(f"Telegram {method} failed after retries")
     if not body.get("ok"):
         raise RuntimeError(f"Telegram {method} failed: {body}")
     return body["result"]
@@ -57,7 +68,7 @@ def send_photo(chat, image: Path, caption: str, keyboard: dict | None = None) ->
     if keyboard:
         data["reply_markup"] = json.dumps(keyboard)
     with open(image, "rb") as f:
-        return tg("sendPhoto", files={"photo": ("card.png", f, "image/png")}, **data)
+        return tg("sendPhoto", files={"photo": ("card.png", f)}, **data)
 
 
 def say(text: str, **extra) -> dict:
@@ -170,15 +181,22 @@ def handle(update: dict, state: dict, history: list[dict]) -> bool:
 
 
 def listen(state: dict, history: list[dict]) -> None:
-    deadline = time.time() + LISTEN_MINUTES * 60
+    deadline = min(time.time() + LISTEN_MINUTES * 60, day_end(dt.datetime.now(TZ)).timestamp())
     while time.time() < deadline:
         updates = tg("getUpdates", offset=state.get("offset", 0), timeout=50,
                      allowed_updates=["message", "callback_query"])
         for u in updates:
             state["offset"] = u["update_id"] + 1
             save_state(state)
-            if handle(u, state, history):
-                return
+            try:
+                if handle(u, state, history):
+                    return
+            except Exception as exc:  # noqa: BLE001 - keep listening, tell the owner
+                print(f"Error handling update: {exc}")
+                try:
+                    say("⚠️ משהו השתבש, נסה שוב")
+                except RuntimeError:
+                    pass
     print("Listening window ended, will continue on the next run")
 
 

@@ -2,10 +2,18 @@ name: Daily AI post
 
 on:
   schedule:
-    # Hourly Sun-Fri (UTC 05-18 covers 08:00-20:00 Israel in winter and summer).
-    # At today's random hour a draft is sent to the owner; later runs keep listening
-    # for the owner's buttons until the draft is published or skipped.
-    - cron: "23 5-18 * * 0-5"
+    # Several off-the-hour checks Sun-Fri (UTC). GitHub often delays or drops scheduled runs,
+    # so there are many chances. slot.py decides: draft at today's random hour (Israel time),
+    # keep listening while a draft waits, never after 21:00 (Friday: 14:00) or on Saturday.
+    - cron: "17 5 * * 0-5"
+    - cron: "41 6 * * 0-5"
+    - cron: "47 7 * * 0-5"
+    - cron: "37 9 * * 0-5"
+    - cron: "13 11 * * 0-5"
+    - cron: "7 13 * * 0-5"
+    - cron: "53 14 * * 0-5"
+    - cron: "29 16 * * 0-5"
+    - cron: "11 18 * * 0-4"
   workflow_dispatch:
     inputs:
       force_draft:
@@ -15,6 +23,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: daily-post
@@ -33,9 +42,9 @@ jobs:
 
   review:
     needs: check
-    if: github.event_name != 'schedule' || needs.check.outputs.run == 'true'
+    if: github.event_name == 'workflow_dispatch' || needs.check.outputs.run == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v5
 
@@ -57,13 +66,23 @@ jobs:
           OWNER_CHAT_ID: ${{ secrets.OWNER_CHAT_ID }}
           FORCE_DRAFT: ${{ github.event_name == 'workflow_dispatch' && inputs.force_draft && '1' || '0' }}
           CARD_DIR: card-out
-          LISTEN_MINUTES: "50"
+          LISTEN_MINUTES: "330"
 
       - name: Save state
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add state.json history.json status/latest.png 2>/dev/null || true
+          for f in state.json history.json status/latest.png; do [ -e "$f" ] && git add "$f"; done
           git diff --cached --quiet || git commit -m "Update post state [skip ci]"
           git pull --rebase --autostash && git push
+
+      - name: Keep listening if the draft still waits
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 slot.py | tee slot.txt
+          if grep -q "Draft waiting for review" slot.txt; then
+            gh workflow run daily-post.yml -R "${{ github.repository }}" -f force_draft=false
+          fi
