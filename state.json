@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-08",
+  "offset": 203667955,
+  "status": "published",
+  "data": {
+    "topic": "Cohere open-source transcription model update",
+    "title": "מודל תמלול פתוח מתעדכן וגרסת nano חדשה",
+    "subtitle": "Cohere שחררה עדכון למודל תמלול פתוח, שממיר דיבור לכתוב, ובנוסף השיקה גרסה בשם nano.",
+    "points": [
+      "המודל פתוח: כל אחד יכול להוריד אותו ולבדוק אותו",
+      "מצב מיוחד שמנקה מילות מילוי כמו אה ואמ",
+      "גרסת nano חדשה, אפשרות נוספת לניסיון לצד העדכון"
+    ],
+    "tip": "אם אתם מכתיבים הרבה הודעות או מסמכים, נסו מודל כזה ובדקו אם הוא באמת חוסך לכם זמן בכתיבה.",
+    "caption": "מודל התמלול הפתוח של Cohere קיבל עדכון, וגרסת nano חדשה יצאה לצדו. 🎙️ מי שמכתיב טקסטים יכול לנסות ולבדוק בעצמו.\n\nהמקור: https://techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version/",
+    "label": "חדשות AI",
+    "tip_label": "מה זה אומר בשבילכם",
+    "url": "https://techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version/",
+    "source": "AI News & Artificial Intelligence | TechCrunch"
+  },
+  "draft_msg_id": 32
+}
