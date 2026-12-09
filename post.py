@@ -17,7 +17,7 @@ import anthropic
 import requests
 
 from card import render_card
-from news import fetch_headlines
+from news import fetch_article, fetch_headlines
 from slot import should_post
 
 HISTORY_FILE = Path(__file__).parent / "history.json"
@@ -37,31 +37,44 @@ FIELDS = """Return ONLY valid JSON, no code fences, with these fields:
 - "subtitle": one Hebrew sentence, max 18 words
 - "points": exactly 3 Hebrew points, each max 9 words
 - "tip": one Hebrew sentence, max 25 words
-- "caption": 1-2 short Hebrew sentences to post under the image, up to 1 emoji, no hashtags, no links"""
+- "term": one technical term from the post that a beginner may not know, as
+  {"name": "<the term in English>", "explain": "<simple Hebrew explanation, max 18 words>"}
+- "caption": the text posted under the image, 3-5 short Hebrew lines separated by newlines:
+  what happened (with the real names), why it matters, and one interesting concrete detail.
+  Up to 2 emojis, no hashtags, no links"""
 
-NEWS_PROMPT = """You run a Hebrew Telegram channel that explains AI news to absolute beginners.
-{style}
-
+PICK_PROMPT = """You run a Hebrew Telegram channel that explains AI news to absolute beginners.
 Below are recent AI headlines from independent news sites (index, source, title, summary).
 Pick the ONE item that is the most important TECHNICAL AI news: new models and what they can do,
 research breakthroughs, open-source releases, how a technology works, new techniques, chips and
 hardware, benchmarks, security flaws in AI systems.
 Avoid marketing and business news: pricing, funding rounds, stock news, lawsuits, politics,
 and press-release style announcements. Skip non-AI items.
-Explain the technical idea simply so a beginner understands it, but keep it accurate.
-Use only facts stated in the item. Do not invent numbers, dates or quotes.
-
-Card meaning:
-- "title": what happened, as a catchy headline
-- "subtitle": explain the news in one simple sentence
-- "points": 3 short points explaining how it works or what is new technically
-- "tip": what it means for the reader, or something they can try
-
-Also add "pick": the index number of the chosen item.
-{fields}
+Return ONLY valid JSON: {{"pick": <index>}}
 
 Headlines:
 {items}"""
+
+NEWS_PROMPT = """You run a Hebrew Telegram channel that explains AI news to absolute beginners.
+{style}
+
+Write today's post about this article. Use the full article text below.
+Be concrete: name the company, the product or model, and real numbers or results from the article.
+Say what is new compared to before and why it matters to ordinary people.
+Explain the technical idea simply so a beginner understands it, but keep it accurate.
+Use only facts stated in the article. Do not invent numbers, dates or quotes.
+
+Card meaning:
+- "title": what happened, as a catchy headline with the real name of the product or company
+- "subtitle": explain the news in one simple sentence
+- "points": 3 short points: what it is, what is new, and one concrete number or result
+- "tip": what it means for the reader, or something they can try
+{fields}
+
+Source: {source}
+Title: {title}
+Article:
+{article}"""
 
 LEARN_PROMPT = """You write a daily image post for a Hebrew Telegram channel about AI for absolute beginners.
 {style}
@@ -86,7 +99,7 @@ def save_history(history: list[dict]) -> None:
     HISTORY_FILE.write_text(json.dumps(history, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def ask_claude(prompt: str) -> dict:
+def ask_json(prompt: str) -> dict:
     client = anthropic.Anthropic()
     msg = client.messages.create(
         model=MODEL, max_tokens=4000, messages=[{"role": "user", "content": prompt}]
@@ -94,7 +107,12 @@ def ask_claude(prompt: str) -> dict:
     print(f"Tokens: in={msg.usage.input_tokens} out={msg.usage.output_tokens}")
     raw = "".join(b.text for b in msg.content if b.type == "text").strip()
     raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw)
-    data = json.loads(raw)
+    return json.loads(raw)
+
+
+def ask_claude(prompt: str) -> dict:
+    data = ask_json(prompt)
+    raw = json.dumps(data, ensure_ascii=False)
     required = ("topic", "title", "subtitle", "points", "tip", "caption")
     if any(not data.get(k) for k in required) or len(data["points"]) < 3:
         raise ValueError(f"Bad model output: {raw[:300]}")
@@ -115,7 +133,7 @@ Apply the changes. Keep the same facts unless the owner asks otherwise; do not i
 
 
 def improve(data: dict, feedback: str) -> dict:
-    keep = {k: data[k] for k in ("topic", "title", "subtitle", "points", "tip", "caption") if k in data}
+    keep = {k: data[k] for k in ("topic", "title", "subtitle", "points", "tip", "term", "caption") if k in data}
     if data.get("url"):
         keep["caption"] = keep["caption"].split("\n\nהמקור:")[0]
     new = ask_claude(IMPROVE_PROMPT.format(
@@ -138,8 +156,12 @@ def make_news(history: list[dict], exclude: set[str] | None = None) -> dict | No
     listing = "\n".join(
         f"[{i}] ({it['source']}) {it['title']} — {it['summary']}" for i, it in enumerate(items)
     )
-    data = ask_claude(NEWS_PROMPT.format(style=STYLE, fields=FIELDS, items=listing))
-    item = items[int(data.get("pick", 0))]
+    pick = ask_json(PICK_PROMPT.format(items=listing))
+    item = items[int(pick.get("pick", 0)) % len(items)]
+    article = fetch_article(item["url"]) or f"{item['title']}\n{item['summary']}"
+    print(f"Picked: {item['title']} ({len(article)} chars of article text)")
+    data = ask_claude(NEWS_PROMPT.format(style=STYLE, fields=FIELDS, source=item["source"],
+                                         title=item["title"], article=article))
     data.update(label="חדשות AI", tip_label="מה זה אומר בשבילכם", url=item["url"], source=item["source"])
     data["caption"] = f"{data['caption']}\n\nהמקור: {item['url']}"
     return data

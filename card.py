@@ -76,6 +76,9 @@ h1{{font-size:4.6rem;font-weight:800;line-height:1.15;margin-top:3.2rem}}
 .num{{flex:none;width:3.2rem;height:3.2rem;border-radius:50%;display:grid;place-items:center;
   font-size:1.7rem;font-weight:800;color:var(--bg);background:linear-gradient(135deg,rgb(var(--a2)),rgb(var(--a1)))}}
 .pt p{{font-size:2.1rem;line-height:1.4;font-weight:400;padding-top:.15rem}}
+.term{{margin-top:1.6rem;display:flex;gap:1rem;align-items:baseline;font-size:1.85rem;line-height:1.4;
+  color:#C8CEDF;padding:0 .4rem}}
+.term b{{flex:none;font-weight:800;color:rgb(var(--a1));filter:brightness(1.35);direction:ltr}}
 .tip{{margin-top:auto;border-radius:28px;padding:1.8rem 2rem;
   background:linear-gradient(135deg,rgba(var(--a2),.16),rgba(var(--a1),.16));
   border:2px solid rgba(var(--a2),.45)}}
@@ -95,6 +98,7 @@ h1{{font-size:4.6rem;font-weight:800;line-height:1.15;margin-top:3.2rem}}
   <h1>{title}</h1>
   <div class="sub">{subtitle}</div>
   <div class="points">{points}</div>
+  {term}
   <div class="tip"><b>{tip_label}</b><p>{tip}</p></div>
   {cta}
   <div class="foot"><span>{channel}</span><span>כל יום פוסט חדש</span></div>
@@ -118,6 +122,9 @@ def e(text: str) -> str:
 
 def build_html(data: dict, base: int = 16, status: bool = False, day: dt.date | None = None) -> str:
     _, bg, a1, a2, a1t = theme_for(day)
+    t = data.get("term") or {}
+    term = (f'<div class="term"><b>{e(t["name"])}</b><span>{e(t["explain"])}</span></div>'
+            if isinstance(t, dict) and t.get("name") and t.get("explain") else "")
     cta = ('<div class="cta"><b>הצטרפו לערוץ החינמי בטלגרם</b><span>' + CHANNEL + '</span></div>') if status else ""
     points = "".join(
         f'<div class="pt"><div class="num">{i}</div><p>{e(p)}</p></div>'
@@ -125,7 +132,7 @@ def build_html(data: dict, base: int = 16, status: bool = False, day: dt.date | 
     )
     return TEMPLATE.format(
         fonts=_font_faces(), base=base, w=WIDTH, h=STATUS_HEIGHT if status else HEIGHT,
-        bg=bg, a1=a1, a2=a2, a1t=a1t, cta=cta,
+        bg=bg, a1=a1, a2=a2, a1t=a1t, cta=cta, term=term,
         label=e(data.get("label", "AI למתחילים")),
         title=e(data["title"]), subtitle=e(data["subtitle"]),
         points=points, tip=e(data["tip"]), channel=CHANNEL,
@@ -146,8 +153,9 @@ def render_card(data: dict, out_path: str, status: bool = False, day: dt.date | 
             fits = page.evaluate(
                 "() => { const w=document.querySelector('.wrap');"
                 " const t=document.querySelector('.tip'), pts=document.querySelector('.points');"
+                " const last=document.querySelector('.term')||pts;"
                 " return w.scrollHeight <= w.clientHeight + 1 &&"
-                " pts.getBoundingClientRect().bottom + 24 <= t.getBoundingClientRect().top; }"
+                " last.getBoundingClientRect().bottom + 24 <= t.getBoundingClientRect().top; }"
             )
             if fits:
                 break

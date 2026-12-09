@@ -54,3 +54,19 @@ def fetch_headlines(seen_urls: set[str]) -> list[dict]:
             })
     items.sort(key=lambda i: i["ts"], reverse=True)
     return items[:MAX_ITEMS]
+
+
+ARTICLE_LIMIT = 8000
+
+
+def fetch_article(url: str) -> str:
+    """Return the main text of an article, or "" if it can't be fetched."""
+    try:
+        import trafilatura
+        resp = requests.get(url, headers=UA, timeout=25)
+        resp.raise_for_status()
+        text = trafilatura.extract(resp.text, include_comments=False, include_tables=False) or ""
+        return text.strip()[:ARTICLE_LIMIT]
+    except Exception as exc:  # noqa: BLE001
+        print(f"Article fetch failed: {url}: {exc}")
+        return ""
