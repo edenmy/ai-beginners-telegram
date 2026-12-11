@@ -1,22 +1,26 @@
 {
-  "date": "2026-12-08",
-  "offset": 203667955,
+  "date": "2026-12-11",
+  "offset": 203667956,
   "status": "published",
   "data": {
-    "topic": "Cohere open-source transcription model update",
-    "title": "מודל תמלול פתוח מתעדכן וגרסת nano חדשה",
-    "subtitle": "Cohere שחררה עדכון למודל תמלול פתוח, שממיר דיבור לכתוב, ובנוסף השיקה גרסה בשם nano.",
+    "topic": "laser camera turns everyday objects into microphones",
+    "title": "מכון ויצמן: כל חפץ יכול להיות מיקרופון",
+    "subtitle": "חוקרים ממכון ויצמן פיתחו מצלמת לייזר שמשחזרת שמע מרטט זעיר של חפצים דוממים.",
     "points": [
-      "המודל פתוח: כל אחד יכול להוריד אותו ולבדוק אותו",
-      "מצב מיוחד שמנקה מילות מילוי כמו אה ואמ",
-      "גרסת nano חדשה, אפשרות נוספת לניסיון לצד העדכון"
+      "מצלמה מקרינה לייזר ומזהה רטט זעיר בחפץ.",
+      "חדש: גם חפצים קשיחים הופכים למיקרופון.",
+      "תוצאה: עקפה את המערכות הקיימות במדדים, במוזיקה ממטר וחצי."
     ],
-    "tip": "אם אתם מכתיבים הרבה הודעות או מסמכים, נסו מודל כזה ובדקו אם הוא באמת חוסך לכם זמן בכתיבה.",
-    "caption": "מודל התמלול הפתוח של Cohere קיבל עדכון, וגרסת nano חדשה יצאה לצדו. 🎙️ מי שמכתיב טקסטים יכול לנסות ולבדוק בעצמו.\n\nהמקור: https://techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version/",
+    "tip": "שימו לב: הטכנולוגיה הזו מעלה שאלות אתיות על פרטיות, שהחוקרים עצמם מזכירים בכובד ראש.",
+    "term": {
+      "name": "resonance frequency",
+      "explain": "תדר שבו חפץ מתחיל לרטוט חזק במיוחד, כמו כוס שמצלצלת כשמזמזמים לה."
+    },
+    "caption": "חוקרים ממכון ויצמן, בהובלת ד״ר שי בגון ומתן קיכלר, הציגו מצלמת לייזר שמשחזרת שמע מחפצים דוממים.\nזה חשוב כי הטכנולוגיה עשויה לעזור לאתר לכודים בהריסות ולשפר ניווט של רכבים אוטונומיים. 🎧\nפרט מעניין: בניסוי הושמעה מוזיקה חלשה ממרחק מטר וחצי, והשיטה עקפה את המערכות הקיימות. 🔬\n\nהמקור: https://www.geektime.co.il/weizmann-institute-laser-camera-audio-reconstruction-cvpr-2026/",
     "label": "חדשות AI",
     "tip_label": "מה זה אומר בשבילכם",
-    "url": "https://techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version/",
-    "source": "AI News & Artificial Intelligence | TechCrunch"
+    "url": "https://www.geektime.co.il/weizmann-institute-laser-camera-audio-reconstruction-cvpr-2026/",
+    "source": "גיקטיים"
   },
-  "draft_msg_id": 32
+  "draft_msg_id": 34
 }
