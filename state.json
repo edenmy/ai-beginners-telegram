@@ -1,26 +1,26 @@
 {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "offset": 203667958,
-  "status": "published",
+  "status": "pending",
   "data": {
-    "topic": "Google Titanium cybersecurity AI model",
-    "title": "גוגל משיקה את Titanium: מודל AI לסייבר",
-    "subtitle": "גוגל השיקה מודל AI חדש לעבודות אבטחת סייבר, וכרגע הוא זמין רק לקבוצה קטנה של שותפים.",
+    "topic": "Mistral Nano and Flash 5 open-weight models",
+    "title": "Mistral משיקה שני מודלים פתוחים נגד סין",
+    "subtitle": "החברה הצרפתית Mistral הוציאה שני מודלים פתוחים חדשים, Nano ו-Flash 5, שמתחרים במודלים הסיניים.",
     "points": [
-      "מודל AI שמתמחה באבטחת סייבר, כולל איתור פרצות ותיקונן.",
-      "מה חדש: הוא נבנה במיוחד לסייבר, ולא כמודל כללי.",
-      "לפי גוגל, חוקרים מצאו יותר מ-100 פרצות ב-48 שעות."
+      "מה זה: מודלי AI פתוחים, שאפשר להוריד ולהפעיל בעצמכם",
+      "מה חדש: Flash 5 דומה למודל החדש של DeepSeek",
+      "מספר: 422 מיליארד פרמטרים, קטן פי שבעה מ-Kimi"
     ],
-    "tip": "כדאי לעדכן את המכשירים והחשבונות שלכם באופן קבוע, כי התוקפים כבר משתמשים בכלי AI לאוטומציה של מתקפות.",
+    "tip": "אם אתם עובדים עם הרבה מסמכים, כדאי לבדוק את Nano, שמתאים לניתוח מסמכים ורץ על כרטיס גרפי אחד.",
     "term": {
-      "name": "zero-day vulnerability",
-      "explain": "פרצת אבטחה שהמפתחים עדיין לא הספיקו לתקן, ולכן התוקפים יכולים לנצל אותה."
+      "name": "open-weight models",
+      "explain": "מודלי AI שהערכים הפנימיים שלהם פתוחים לכולם, כך שאפשר להוריד ולהפעיל אותם בעצמכם."
     },
-    "caption": "גוגל השיקה את Titanium, המודל הראשון שלה שנבנה במיוחד לאבטחת סייבר.\nלפי גוגל, המודל עולה על GPT Astra של OpenAI ועל Claude Fable של Anthropic במבחנים מסוימים.\nחמישה חוקרים שקיבלו גישה מצאו יותר מ-100 פרצות קריטיות ב-48 שעות בלבד.\nהמשמעות: מתקפות סייבר נעשות אוטומטיות, וההגנה חייבת להתקדם איתן. 🔒\n\nהמקור: https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/",
+    "caption": "החברה הצרפתית Mistral הוציאה ביום חמישי שני מודלים פתוחים: Nano ו-Flash 5.\nלמה זה חשוב: מודלים פתוחים מתחרים עכשיו בחברות הסיניות, וזה מראה שאירופה רוצה להשתתף במרוץ.\nפרט מעניין: לפי החברה, Nano יכול לרוץ על כרטיס Nvidia H100 אחד בלבד. 🚀🇫🇷\n\nהמקור: https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/",
     "label": "חדשות AI",
     "tip_label": "מה זה אומר בשבילכם",
-    "url": "https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/",
+    "url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/",
     "source": "AI News & Artificial Intelligence | TechCrunch"
   },
-  "draft_msg_id": 40
+  "draft_msg_id": 42
 }
