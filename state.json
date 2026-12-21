@@ -1,26 +1,26 @@
 {
-  "date": "2026-12-20",
-  "offset": 203667958,
-  "status": "pending",
+  "date": "2026-12-21",
+  "offset": 203667962,
+  "status": "awaiting_feedback",
   "data": {
-    "topic": "OpenAI Birch and Swinnerton-Dyer conjecture claim",
-    "title": "OpenAI טוענת: פתרה בעיית מיליניום נוספת במתמטיקה",
-    "subtitle": "OpenAI טוענת שפתרה בעיה מתמטית ישנה ומפורסמת, אבל עדיין לא אושרה על ידי מומחים עצמאיים.",
+    "topic": "OpenAI Birch and Swinnerton-Dyer claim",
+    "title": "OpenAI טוענת שפתרה בעיה מפורסמת במתמטיקה",
+    "subtitle": "OpenAI טוענת שמצאה פתרון לבעיה בת כ-60 שנה, אך הטענה עדיין לא אומתה.",
     "points": [
-      "הבעיה מלפני כ-60 שנה, בנושא עקומות אליפטיות",
-      "חדש: הפתרון מזוכה למודל פנימי של OpenAI שלא נחשף",
-      "כתב יד של 900 עמודים, ופרס של מיליון דולר"
+      "מדובר באחת מהבעיות הפתוחות והקשות ביותר במתמטיקה",
+      "החדש: המודל הפנימי שעזר לא נחשף בשמו",
+      "מספר: כתב יד של 900 עמודים ובדיקה במחשב"
     ],
-    "tip": "כדאי לזכור: הכרזה כזו צריכה עדיין אישור של קהילת המתמטיקה, ולכן כדאי לחכות לבדיקות לפני שמאמינים לכותרות גדולות.",
+    "tip": "כשנשמעת טענה כזו, כדאי לחכות לאישור מהקהילה המדעית לפני שמאמינים לה לגמרי.",
     "term": {
-      "name": "conjecture",
-      "explain": "השערה מתמטית: טענה שעדיין לא הוכחה, אבל מאמינים שהיא נכונה."
+      "name": "Lean",
+      "explain": "שפת תכנות שמאפשרת למחשב לבדוק הוכחה מתמטית, בלי לקרוא את כל ההסברים."
     },
-    "caption": "OpenAI טוענת שפתרה את השערת Birch and Swinnerton-Dyer, אחת משבע בעיות המיליניום במתמטיקה\nזה חשוב כי הפתרון עדיין לא אושר על ידי מומחים עצמאיים, וכבר יש ביקורת על הכרזות מסוג זה\nפרט מעניין: ההוכחה כוללת כתב יד של 900 עמודים ואימות במחשב בשפת Lean 🧮🤖\n\nהמקור: https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
+    "caption": "OpenAI טוענת שפתרה את בעיית Birch and Swinnerton-Dyer, אחת מבעיות המיליון של המתמטיקה. 🧮\nאם הטענה תאושר, זו תהיה השלישית בבעיה כזו שנפתרה בעזרת AI בתוך כמעט שלושה חודשים.\nהטענה מגיעה עם כתב יד של 900 עמודים, אבל עוד לא אושרה על ידי המכון שמחלק את הפרס של מיליון דולר.\n\nהמקור: https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
     "label": "חדשות AI",
     "tip_label": "מה זה אומר בשבילכם",
     "url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
     "source": "AI | The Verge"
   },
-  "draft_msg_id": 44
+  "draft_msg_id": 46
 }
