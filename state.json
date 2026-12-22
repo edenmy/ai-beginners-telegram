@@ -1,26 +1,26 @@
 {
-  "date": "2026-12-21",
-  "offset": 203667962,
-  "status": "awaiting_feedback",
+  "date": "2026-12-22",
+  "offset": 203667963,
+  "status": "published",
   "data": {
-    "topic": "OpenAI Birch and Swinnerton-Dyer claim",
-    "title": "OpenAI טוענת שפתרה בעיה מפורסמת במתמטיקה",
-    "subtitle": "OpenAI טוענת שמצאה פתרון לבעיה בת כ-60 שנה, אך הטענה עדיין לא אומתה.",
+    "topic": "Anthropic Claude 5.6 Sonnet Opus 3D Build",
+    "title": "Anthropic משחררת Claude עם תכנון תלת-ממדי",
+    "subtitle": "Anthropic עדכנה את Sonnet ו-Opus לגרסה 5.6, וכעת Claude יכול ליצור מודלים תלת-ממדיים הניתנים לעריכה.",
     "points": [
-      "מדובר באחת מהבעיות הפתוחות והקשות ביותר במתמטיקה",
-      "החדש: המודל הפנימי שעזר לא נחשף בשמו",
-      "מספר: כתב יד של 900 עמודים ובדיקה במחשב"
+      "מה זה: עדכון למודלים Sonnet ו-Opus, שמטרתם עבודה עסקית.",
+      "מה חדש: יכולת ליצור מודלים תלת-ממדיים שניתן לערוך ולייצא.",
+      "תוצאה: ציונים גבוהים משמעותית מהקודמים, והמחיר נשאר זהה."
     ],
-    "tip": "כשנשמעת טענה כזו, כדאי לחכות לאישור מהקהילה המדעית לפני שמאמינים לה לגמרי.",
+    "tip": "אם אתם מתכננים חפץ לבית להדפסה בתלת-ממד, כדאי לבקש זאת מ-Claude ולראות מה נוצר.",
     "term": {
-      "name": "Lean",
-      "explain": "שפת תכנות שמאפשרת למחשב לבדוק הוכחה מתמטית, בלי לקרוא את כל ההסברים."
+      "name": "benchmark",
+      "explain": "מבחן סטנדרטי שמודדים בו ומשווים את הביצועים של מודלי AI."
     },
-    "caption": "OpenAI טוענת שפתרה את בעיית Birch and Swinnerton-Dyer, אחת מבעיות המיליון של המתמטיקה. 🧮\nאם הטענה תאושר, זו תהיה השלישית בבעיה כזו שנפתרה בעזרת AI בתוך כמעט שלושה חודשים.\nהטענה מגיעה עם כתב יד של 900 עמודים, אבל עוד לא אושרה על ידי המכון שמחלק את הפרס של מיליון דולר.\n\nהמקור: https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
+    "caption": "Anthropic שחררה עדכון ל-Claude בגרסאות Sonnet ו-Opus 5.6.\nהפעם יש גם כלי חדש ליצירת מודלים תלת-ממדיים שאפשר לערוך, לשתף ולייצא לתוכנות CAD.\nהפרט המעניין: אפשר לבקש יוניקורן מכונף שהולך ומניף כנפיים, ולהדפיס אותו במדפסת ביתית. 🦄\n\nהמקור: https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/",
     "label": "חדשות AI",
     "tip_label": "מה זה אומר בשבילכם",
-    "url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
-    "source": "AI | The Verge"
+    "url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/",
+    "source": "AI News & Artificial Intelligence | TechCrunch"
   },
-  "draft_msg_id": 46
+  "draft_msg_id": 50
 }
