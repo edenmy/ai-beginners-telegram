@@ -1,26 +1,26 @@
 {
-  "date": "2026-12-22",
-  "offset": 203667963,
+  "date": "2026-12-23",
+  "offset": 203667965,
   "status": "published",
   "data": {
-    "topic": "Anthropic Claude 5.6 Sonnet Opus 3D Build",
-    "title": "Anthropic משחררת Claude עם תכנון תלת-ממדי",
-    "subtitle": "Anthropic עדכנה את Sonnet ו-Opus לגרסה 5.6, וכעת Claude יכול ליצור מודלים תלת-ממדיים הניתנים לעריכה.",
+    "topic": "Claude Opus 5.6 math safeguards",
+    "title": "Claude Opus 5.6 חוסם שאלות מתמטיקה",
+    "subtitle": "אנתרופיק הגבילה את המודל החדש בתחומי מתמטיקה והצפנה, והמתמטיקאים מתלוננים שהוא כמעט לא עוזר להם.",
     "points": [
-      "מה זה: עדכון למודלים Sonnet ו-Opus, שמטרתם עבודה עסקית.",
-      "מה חדש: יכולת ליצור מודלים תלת-ממדיים שניתן לערוך ולייצא.",
-      "תוצאה: ציונים גבוהים משמעותית מהקודמים, והמחיר נשאר זהה."
+      "Anthropic השיקה את Claude Opus 5.6 ואת Sonnet 5.6",
+      "החדש: מסנני בטיחות מחמירים בתחומי מתמטיקה והצפנה",
+      "במבחן אחד המודל סירב לענות על חצי מהשאלות"
     ],
-    "tip": "אם אתם מתכננים חפץ לבית להדפסה בתלת-ממד, כדאי לבקש זאת מ-Claude ולראות מה נוצר.",
+    "tip": "אם אתם משתמשים בכלי AI לעבודה או ללימודים, בדקו אילו מודלים זמינים לכם, כי Opus 5.5 ו-Sonnet 5.5 נשארים פעילים.",
     "term": {
-      "name": "benchmark",
-      "explain": "מבחן סטנדרטי שמודדים בו ומשווים את הביצועים של מודלי AI."
+      "name": "cryptography",
+      "explain": "שיטות להסתרת מידע כך שרק מי שמורשה יוכל לקרוא אותו"
     },
-    "caption": "Anthropic שחררה עדכון ל-Claude בגרסאות Sonnet ו-Opus 5.6.\nהפעם יש גם כלי חדש ליצירת מודלים תלת-ממדיים שאפשר לערוך, לשתף ולייצא לתוכנות CAD.\nהפרט המעניין: אפשר לבקש יוניקורן מכונף שהולך ומניף כנפיים, ולהדפיס אותו במדפסת ביתית. 🦄\n\nהמקור: https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/",
+    "caption": "Anthropic השיקה את Claude Opus 5.6, אבל הגבילה אותו בשאלות מתמטיקה והצפנה 🤖\nהמטרה היא למנוע שימוש לרעה בהצפנה שמגנה על האינטרנט, אבל מתמטיקאים רבים נפגעו מההגבלות.\nהפרט המפתיע: פרופסור מטורונטו נשלח למודל הישן Opus 5.5 אחרי שש שאלה על גיאומטריה אריתמטית 🧮\n\nהמקור: https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
     "label": "חדשות AI",
     "tip_label": "מה זה אומר בשבילכם",
-    "url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/",
-    "source": "AI News & Artificial Intelligence | TechCrunch"
+    "url": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
+    "source": "AI | The Verge"
   },
-  "draft_msg_id": 50
+  "draft_msg_id": 54
 }
