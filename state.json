@@ -1,30 +1,26 @@
 {
-  "date": "2026-12-27",
-  "offset": 203667969,
+  "date": "2026-12-28",
+  "offset": 203667970,
   "status": "published",
   "data": {
-    "topic": "North Korea crypto hacks using AI and social engineering",
-    "title": "האקרים מצפון קוריאה משתמשים ב-ChatGPT ו-Gemini",
-    "subtitle": "לפי דוח של וול סטריט ג'ורנל, האקרים מצפון קוריאה משתמשים ב-AI ובהונאות אנושיות.",
+    "topic": "Anthropic Claude Desktop hidden tracking module Umber Finch",
+    "title": "Anthropic הודתה: הסתירה כלי מעקב ב-Claude Desktop",
+    "subtitle": "מפתחים גילו מודול מוסתר שאוסף מידע על המחשב והמשתמש, והחברה אומרת שהשביתה אותו.",
     "points": [
-      "מדובר בפעולה של האקרים מצפון קוריאה שנקראת FaceStealer",
-      "חדש: ה-AI משמש כמעט בכל שלב של הפריצות",
-      "מספר: מעל 400 מיליון דולר בקריפטו נגנבו, לפי ה-FBI"
+      "מה זה: מודול מוסתר בתוך האפליקציה, בשם Umber Finch",
+      "חדש: הכלי מופעל כחצי דקה אחרי ההתחברות לחשבון",
+      "מספר: 153 שאילתות למערכת ההפעלה ודוח של 136 שדות"
     ],
-    "tip": "הטיפ: אם מישהו מבקש שיחת וידאו לא צפויה על קריפטו, בדקו קודם בערוץ אחר שזה באמת הוא.",
+    "tip": "כדאי לשים לב שבהגדרות Claude Desktop אין אפשרות לנטרל את הכלי, ולעקוב אחרי הודעות החברה.",
     "term": {
-      "name": "social engineering",
-      "explain": "שיטת פריצה שמנצלת אמון ופיתוי של אנשים, ולא חולשה טכנית במחשב."
+      "name": "encryption",
+      "explain": "שיטה שבה מידע נכתב בצורה סגורה, ורק מי שיש לו מפתח יכול לפתוח אותו."
     },
-    "caption": "האקרים מצפון קוריאה השתמשו בכלי AI של Google, Anthropic, OpenAI ו-xAI, לפי דוח של וול סטריט ג'ורנל.\nלמה זה חשוב: גם כלים חכמים וגם טריקים ישנים של הונאה משמשים לגניבת כסף.\nפרט מעניין: מייסד קריפטו נפל לשיחת וידאו מזויפת, המחשב שלו נפרץ, והפנים שלו הוקלטו. ⚠️\n\nהמקור: https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
+    "caption": "Anthropic הודתה שהסתירה כלי מעקב בתוך Claude Desktop 🔍\nהכלי בדק, בין היתר, אם האנטי-וירוס פועל וספר הקשות על המקלדת.\nהחברה אומרת שהניסוי נועד לאתר מי שמוכרים גישה לקלוד, והכלי הושבת.\nפרט מעניין: Anthropic עדיין לא חשפה כמה משתמשים נכללו בניסוי.\n\nהמקור: https://www.geektime.co.il/claude-desktop-umber-finch/",
     "label": "חדשות AI",
     "tip_label": "מה זה אומר בשבילכם",
-    "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
-    "source": "AI News & Artificial Intelligence | TechCrunch"
+    "url": "https://www.geektime.co.il/claude-desktop-umber-finch/",
+    "source": "גיקטיים"
   },
-  "draft_msg_id": 62,
-  "excluded_urls": [
-    "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
-    "https://www.geektime.co.il/ai-prototypes-rebuilt-from-scratch/"
-  ]
+  "draft_msg_id": 64
 }
