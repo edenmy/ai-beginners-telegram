@@ -1,26 +1,26 @@
 {
-  "date": "2026-12-28",
-  "offset": 203667970,
+  "date": "2026-12-29",
+  "offset": 203667971,
   "status": "published",
   "data": {
-    "topic": "Anthropic Claude Desktop hidden tracking module Umber Finch",
-    "title": "Anthropic הודתה: הסתירה כלי מעקב ב-Claude Desktop",
-    "subtitle": "מפתחים גילו מודול מוסתר שאוסף מידע על המחשב והמשתמש, והחברה אומרת שהשביתה אותו.",
+    "topic": "perplexity as AI pacing measure",
+    "title": "OpenAI רוצה לרסן AI באמצעות ניחוש מילים",
+    "subtitle": "OpenAI מציעה למדוד את קצב פיתוח ה-AI לפי מדד של ניחוש מילים.",
     "points": [
-      "מה זה: מודול מוסתר בתוך האפליקציה, בשם Umber Finch",
-      "חדש: הכלי מופעל כחצי דקה אחרי ההתחברות לחשבון",
-      "מספר: 153 שאילתות למערכת ההפעלה ודוח של 136 שדות"
+      "מדד שבודק כמה המודל מנחש נכון את המילה הבאה",
+      "החדש: GPT-4o ו-o1 קיבלו אותו ציון בדיוק",
+      "מספר: שני המודלים קיבלו ציון של כ-0.904"
     ],
-    "tip": "כדאי לשים לב שבהגדרות Claude Desktop אין אפשרות לנטרל את הכלי, ולעקוב אחרי הודעות החברה.",
+    "tip": "כשתשמעו על מגבלות ל-AI, שימו לב למה שהמדד לא רואה: שיפורים שקורים אחרי האימון הראשוני, כמו ב-o1.",
     "term": {
-      "name": "encryption",
-      "explain": "שיטה שבה מידע נכתב בצורה סגורה, ורק מי שיש לו מפתח יכול לפתוח אותו."
+      "name": "perplexity",
+      "explain": "מדד שמראה כמה המודל מופתע מהמילה הבאה בטקסט. ככל שהציון נמוך יותר, המודל מנחש טוב יותר."
     },
-    "caption": "Anthropic הודתה שהסתירה כלי מעקב בתוך Claude Desktop 🔍\nהכלי בדק, בין היתר, אם האנטי-וירוס פועל וספר הקשות על המקלדת.\nהחברה אומרת שהניסוי נועד לאתר מי שמוכרים גישה לקלוד, והכלי הושבת.\nפרט מעניין: Anthropic עדיין לא חשפה כמה משתמשים נכללו בניסוי.\n\nהמקור: https://www.geektime.co.il/claude-desktop-umber-finch/",
+    "caption": "OpenAI הציעה להשתמש במדד בשם perplexity כדי לקבוע גבולות משותפים לקצב פיתוח ה-AI.\nהבעיה: GPT-4o ו-o1 קיבלו אותו ציון, למרות ש-o1 טוב יותר בהגיון, מתמטיקה ותכנות.\nגם Anthropic פרסמה נתונים משלה, ומודל לא שוחרר של OpenAI קרוב לסף של 0.7. 🤖\n\nהמקור: https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
     "label": "חדשות AI",
     "tip_label": "מה זה אומר בשבילכם",
-    "url": "https://www.geektime.co.il/claude-desktop-umber-finch/",
-    "source": "גיקטיים"
+    "url": "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
+    "source": "AI News & Artificial Intelligence | TechCrunch"
   },
-  "draft_msg_id": 64
+  "draft_msg_id": 66
 }
