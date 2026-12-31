@@ -81,5 +81,10 @@
     "date": "2026-12-30",
     "topic": "AI agents failure safety study Cornell Tech",
     "url": "https://www.sciencedaily.com/releases/2026/12/261229020623.htm"
+  },
+  {
+    "date": "2026-12-31",
+    "topic": "Google Gemini code breach FBI investigation",
+    "url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi"
   }
 ]

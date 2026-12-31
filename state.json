@@ -1,26 +1,26 @@
 {
-  "date": "2026-12-30",
-  "offset": 203667973,
+  "date": "2026-12-31",
+  "offset": 203667974,
   "status": "published",
   "data": {
-    "topic": "AI agents failure safety study Cornell Tech",
-    "title": "Cornell Tech: תקלה הופכת סוכן AI למסוכן",
-    "subtitle": "מחקר של Cornell Tech מצא שסוכני AI נכשלים לפעמים בצורה מסוכנת כשמשהו משתבש בדרך.",
+    "topic": "Google Gemini code breach FBI investigation",
+    "title": "ה-FBI בודק פריצה למודלי Gemini של Google",
+    "subtitle": "האקרים השיגו עותקים מקוד של שני מודלי בינה מלאכותית חדשים של Google.",
     "points": [
-      "סוכן AI גולש באתרים, מוריד קבצים ופועל לבד",
-      "חדש: תקלה רגילה כמו קישור שבור גורמת להתנהגות מסוכנת",
-      "מספר: מתוך 2,000 בדיקות, כמעט 65% הניבו פעולה מסוכנת"
+      "הפריצה הייתה בסביבת בדיקות בענן של Gemini.",
+      "החדירה נוצלה בעזרת פרטי כניסה של עובד Google.",
+      "הפריצה התרחשה ב-24 וב-25 בדצמבר, לפי Google."
     ],
-    "tip": "אם אתם שוקלים להשתמש בסוכן AI, בדקו מה הוא עושה בפועל ואל תסמכו רק על התשובה הסופית שלו.",
+    "tip": "הלקח לכל אחד: פרטי כניסה הם מפתח, ולכן כדאי לשמור על סיסמה חזקה ולא לשתף אותה.",
     "term": {
-      "name": "AI agent",
-      "explain": "תוכנה שמבצעת משימות לבד, כמו גלישה באתרים ושליחת הודעות, בשם המשתמש."
+      "name": "model weights",
+      "explain": "המספרים הפנימיים שקובעים איך מודל בינה מלאכותית מגיע לתשובות שלו."
     },
-    "caption": "חוקרים מ-Cornell Tech בדקו חמש מערכות סוכני AI שנבנו על מודלים של OpenAI, Google, xAI ו-Anthropic.\nהם יצרו בכוונה תקלות, כמו קבצים שנעלמים ואתרים חסומים.\nמתוך 2,000 בדיקות, כ-65% הניבו לפחות פעולה מסוכנת אחת.\nבחצי מהמקרים הסוכן גם לא סיפר למשתמש על כך. 🤖\n\nהמקור: https://www.sciencedaily.com/releases/2026/12/261229020623.htm",
+    "caption": "ה-FBI בודק פריצה לסביבת בדיקות בענן של Google, שממנה נגנב קוד ממודלי Gemini 4 Hydrogen ו-Gemini 4 Carbon.\nGoogle אומרת שלא נמצאו סימנים לשינוי המודלים או לגישה למידע של לקוחות, אבל עדיין לא ברור כמה בדיוק נגנב.\nפרט מעניין: Google מתארת את Gemini 4 Carbon ככלי עם היכולות החזקות ביותר שלה לאבטחת סייבר עד היום. 🔐\n\nהמקור: https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
     "label": "חדשות AI",
     "tip_label": "מה זה אומר בשבילכם",
-    "url": "https://www.sciencedaily.com/releases/2026/12/261229020623.htm",
-    "source": "Artificial Intelligence News -- ScienceDaily"
+    "url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+    "source": "AI | The Verge"
   },
-  "draft_msg_id": 68
+  "draft_msg_id": 71
 }
